@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors */
+    --color-primary: #628141; /* Deep forest green - brand primary */
+    --color-primary-foreground: #FFFFFF; /* White text on primary */
+    
+    /* Secondary Colors */
+    --color-secondary: #8BAE66; /* Light sage green - secondary actions */
+    --color-secondary-foreground: #1F2937; /* Charcoal text on secondary */
+    
+    /* Accent Colors */
+    --color-accent: #E67E22; /* Warm orange - urgency and highlights */
+    --color-accent-foreground: #FFFFFF; /* White text on accent */
+    
+    /* Background Colors */
+    --color-background: #EBD5AB; /* Cream base - main background */
+    --color-foreground: #1F2937; /* Charcoal - primary text */
+    
+    /* Surface Colors */
+    --color-card: #F5F0E8; /* Elevated cream - card backgrounds */
+    --color-card-foreground: #1F2937; /* Charcoal text on cards */
+    --color-popover: #F5F0E8; /* Elevated cream - popover backgrounds */
+    --color-popover-foreground: #1F2937; /* Charcoal text on popovers */
+    
+    /* Muted Colors */
+    --color-muted: #F5F0E8; /* Elevated cream - muted backgrounds */
+    --color-muted-foreground: #6B7280; /* Medium gray - secondary text */
+    
+    /* Border and Input */
+    --color-border: #628141; /* Deep forest green - borders */
+    --color-input: #F5F0E8; /* Elevated cream - input backgrounds */
+    --color-ring: #628141; /* Deep forest green - focus rings */
+    
+    /* State Colors */
+    --color-success: #10B981; /* Fresh green - success states */
+    --color-success-foreground: #FFFFFF; /* White text on success */
+    --color-warning: #F59E0B; /* Amber - warning states */
+    --color-warning-foreground: #1F2937; /* Charcoal text on warning */
+    --color-error: #EF4444; /* Clean red - error states */
+    --color-error-foreground: #FFFFFF; /* White text on error */
+    --color-destructive: #EF4444; /* Clean red - destructive actions */
+    --color-destructive-foreground: #FFFFFF; /* White text on destructive */
+    
+    /* Radius */
+    --radius: 6px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(139, 174, 102, 0.1);
+    --shadow-md: 0 2px 4px 0 rgba(139, 174, 102, 0.1);
+    --shadow-lg: 0 4px 8px 0 rgba(139, 174, 102, 0.1);
+    
+    /* Animation Timing */
+    --transition-fast: 150ms cubic-bezier(0, 0, 0.2, 1);
+    --transition-base: 200ms cubic-bezier(0, 0, 0.2, 1);
+    --transition-slow: 300ms cubic-bezier(0, 0, 0.2, 1);
+    --transition-liquid: 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-breathing {
+    animation: breathing 2s ease-in-out infinite;
+  }
+  
+  @keyframes breathing {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+  
+  .animate-liquid {
+    transition: transform var(--transition-liquid);
+  }
+  
+  /* Press effect for buttons */
+  .active-press {
+    transform: scale(0.98);
+    transition: transform var(--transition-fast);
+  }
+  
+  /* Slide transitions */
+  .slide-enter {
+    transform: translateX(100%);
+  }
+  
+  .slide-enter-active {
+    transform: translateX(0);
+    transition: transform var(--transition-base);
+  }
+  
+  /* Shadow utilities */
+  .shadow-warm-sm {
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .shadow-warm-md {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .shadow-warm-lg {
+    box-shadow: var(--shadow-lg);
+  }
+}
